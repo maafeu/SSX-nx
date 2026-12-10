@@ -146,7 +146,9 @@ int ssx_assets_init(const char *apk) {
       h = (h + 1) & g_hmask;
     g_hash_ci[h] = i + 1;
   }
-  char fp[512];
+  /* FS_MAX_PATH, not less: fsFsOpenFile sends that many bytes from fp, and
+   * this frame is 0x250 bytes under the main stack's top. */
+  char fp[FS_MAX_PATH];
   fs_path(apk, fp, sizeof fp);
   FsFileSystem *fs = fsdevGetDeviceFileSystem("sdmc");
   if (fs && R_SUCCEEDED(fsFsOpenFile(fs, fp, FsOpenMode_Read, &g_apk)))

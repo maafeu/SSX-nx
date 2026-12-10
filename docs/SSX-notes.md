@@ -65,8 +65,14 @@ game-specific fix is. The progress log is `docs/PROGRESS.md`.
 | `ssx_saltynx.c` | `[display] saltynx`: Status Monitor Overlay's FPS through SaltyNX's shared memory, NX-FPS's part done by the port (SaltyNX skips homebrew titles). | |
 | `ssx_clocks.c` / `ssx_prof.c` / `ssx_sched.c` | the clocks and each busy thread's share of a core every 10 s; `[performance] handheld_gpu` (460.8 MHz in handheld, off by default); `[debug] profile` (a sampling profiler into prof.txt, `tools/prof_symbols.py`); `[performance] threads_first`. | hardware run c3 |
 | `runtime/source/so_util.c` | emulator only: the code runs below 2 GiB (Ryujinx's Thumb CBZ sign-extension). Handed off to the base. | emu13 |
+| `ssx_assets.c` the APK's FsFile path, `char fp[FS_MAX_PATH]` | libnx's `fsFsOpenFile` sends `FS_MAX_PATH` (0x301) bytes of the path as an IPC pointer buffer. `fp` was 512 bytes, 0x250 under the main thread's stack top (main 0x20 + port_load 0x8 + ssx_assets_init 0x248 bytes of frames), so the request ran 0xB1 bytes past the stack into an unmapped page. The console's kernel refused it: every console run logged "no FsFile, reads go through stdio" (cache misses then went through stdio). Ryujinx 1.3.x refused it the same way. Ryujinx 1.4.0 (installed 2026-12-01) accepts the range and then throws in its Fs server thread (`InvalidMemoryRegionException: Not mapped`), which ended the emulator ~3 s into every start. Present since the first port commit (a15a5ea). | emufix1 (2026-12-10) |
 
 ## Under the emulator
+
+- Ryujinx 1.4.0 (Ryubing, .NET 10) replaced 1.3.3 in `..\..\Ryujinx\publish` on 2026-12-01. It runs the port
+  from build 202612100908 (emufix1: menus, then a race at 60 fps). Builds before it end ~3 s into the start
+  under 1.4.0 (the `ssx_assets.c` path buffer above). 1.4.0 also logs the title (0x0100000000001055) as a
+  "SystemApplet", since that id is in the system applets' range. No harm seen in emufix1.
 
 - The game's own read-back captures (`capture-NNN.bmp`) come out partial
   (left quarter, or black) under Ryujinx; the real picture is correct
