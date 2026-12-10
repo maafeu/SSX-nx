@@ -10,6 +10,7 @@ typedef struct DcrConfig {
   int race_sim_auto;  /* race_sim_hz auto: 60, and 30 for the rest of a race that cannot keep up */
   int swap_ab;        /* A and B swapped (the Xbox layout) */
   int presses;        /* nose / tail presses on Y / X while riding (ssx_patch.c) */
+  int rumble;         /* percent: the game's pad rumble on HD rumble, 0 off (ssx_rumble.c) */
   int boost;          /* CPU boost while loading */
   int gl_selftest;
   int boot_log;

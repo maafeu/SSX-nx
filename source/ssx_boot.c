@@ -113,6 +113,8 @@ static void on_resume(void) {
  * onWindowFocusChanged(false) would; back: its resume. */
 static int g_up;
 void port_focus_lost(void) {
+  void ssx_rumble_stop(void); /* ssx_rumble.c */
+  ssx_rumble_stop();
   if (!g_up)
     return;
   void (*f)(void *, void *) = (void (*)(void *, void *))ssx_native("Java_com_ea_ssx_MainActivity_PauseAudio");

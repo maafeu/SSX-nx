@@ -177,6 +177,8 @@ static u64 script_held(float st[4]) {
 }
 
 void ssx_input_frame(void) {
+  void ssx_rumble_frame(void); /* ssx_rumble.c */
+  ssx_rumble_frame();
   padUpdate(&g_pad);
   float st[4] = {0};
   u64 held = rt_pad_read(&g_pad, st);

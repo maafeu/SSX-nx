@@ -17,7 +17,7 @@ static DcrConfig g_cfg = {
 const DcrConfig *dcr_config(void) { return &g_cfg; }
 
 /* CHOICE rows give the index of the choice */
-static int g_race_idx, g_menu_idx, g_sim_idx, g_hgpu_idx, g_detail_idx, g_render_idx;
+static int g_race_idx, g_menu_idx, g_sim_idx, g_hgpu_idx, g_detail_idx, g_render_idx, g_rumble_idx;
 static const int k_render_h[] = {0, 720, 900, 1080}; /* render_resolution's choices, in order */
 static const int k_detail_pct[] = {100, 50, 75, 125, 150, 200, 300}; /* detail_distance's choices, in order */
 
@@ -77,6 +77,10 @@ static const CfgOpt k_opts[] = {
      "# as on the console versions. The Android game kept the feature but had no\n"
      "# control for it.",
      CFG_BOOL, NULL, &g_cfg.presses, 0, 0, 0, 0},
+    {"controls", "rumble", "normal",
+     "Rumble, as on the console versions (carving, landings, avalanches): off,\n"
+     "# light, normal or strong.",
+     CFG_CHOICE, "off,light,normal,strong", &g_rumble_idx, 0, 0, 0, 0},
     {"game", "movies", "true",
      "Play the game's movies (intro, mountain fly-ins). Off: they are skipped.",
      CFG_BOOL, NULL, &g_cfg.movies, 0, 0, 0, 0},
@@ -176,6 +180,8 @@ static void apply(void) {
   g_cfg.detail_distance =
       k_detail_pct[g_detail_idx >= 0 && g_detail_idx < (int)(sizeof k_detail_pct / sizeof k_detail_pct[0]) ? g_detail_idx : 0];
   g_cfg.render_height = k_render_h[g_render_idx >= 0 && g_render_idx < 4 ? g_render_idx : 0];
+  static const int k_rumble_pct[] = {0, 50, 100, 150};
+  g_cfg.rumble = k_rumble_pct[g_rumble_idx >= 0 && g_rumble_idx < 4 ? g_rumble_idx : 2];
   debugPrintf("[config] race %d fps (simulation %s), menus %d fps, presses %s, swap_ab %s, movies %s\n",
               g_cfg.race_fps, g_cfg.race_sim_auto ? "auto: 60, 30 if behind" : g_cfg.race_sim_hz == 60 ? "60 Hz" : "30 Hz",
               g_cfg.menu_fps, g_cfg.presses ? "on" : "off", g_cfg.swap_ab ? "on" : "off", g_cfg.movies ? "on" : "off");

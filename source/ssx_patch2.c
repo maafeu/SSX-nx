@@ -307,6 +307,8 @@ void ssx_patch_more(void) {
   ssx_detail_patch();
   void ssx_boardpress_patch(void); /* ssx_boardpress.c */
   ssx_boardpress_patch();
+  void ssx_rumble_patch(void); /* ssx_rumble.c */
+  ssx_rumble_patch();
   void ssx_ikdebug_patch(void); /* ssx_ikdebug.c */
   ssx_ikdebug_patch();
   void ssx_spinwait_patch(void); /* ssx_spinwait.c */
