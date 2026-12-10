@@ -6,7 +6,7 @@
 #---------------------------------------------------------------------------------
 APP_TITLE    := SSX
 APP_AUTHOR   := Maafeu
-APP_VERSION  := 0.1.0
+APP_VERSION  := 0.2.0
 TARGET       := ssx-android
 PORT_PAYLOAD := ssx_nx
 TOPDIR ?= $(CURDIR)
