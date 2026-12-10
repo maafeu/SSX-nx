@@ -786,3 +786,19 @@ following swap_a_b (checked first on the PC: the C code run over the APK's four 
   own boxes, Start -> + and Select -> - in a ring like the face buttons'. icons2 (202611191832, swap_a_b on):
   Help's two control pages show R (boost), L (rewind), ZL/ZR (signature trick, Classic grabs) and + (pause);
   debug.log lists all nine icons it loaded drawn (Select's too). Closed cleanly; no new crash.log.
+
+## fs1: the APK's FsFile open, and rumble (2026-12-10)
+
+Build 202612101341 (main 956723f: rumble, plus `ssx_assets.c`'s path buffer at FS_MAX_PATH). On the owner's word,
+in a slot handed over by the Max Payne 3 session. The card had 202612100904, whose debug.log still said "no FsFile,
+reads go through stdio" like every console run before it. The 512-byte path ran past the main stack, and the kernel
+refused the open (SSX-notes.md, Game-specific fixes).
+- The NRO on the card was read back identical. The SSX tile started title 05A9F60353E17000, which updated itself
+  and booted to the intro movie.
+- debug.log: `[assets] 11227 assets (643 stored), 1669 MB, indexed in 43 ms` with no "no FsFile" warning, so the
+  open now succeeds on the console too. `[rumble] ... on HD rumble (strength 100%)`.
+- Title -> SSX HOME -> World Tour -> Rockies (movie skipped) -> Whitehorn Mountain -> JT2: Race It -> Start Run.
+  Race at simulation 60 Hz (the card's config): 60.0 steps and 60.0 frames a second, game at 100% speed. 0 NaN
+  palettes, heap 827 MB, `[apk] ... (+0 MB uncached)`, 200 MB of assets read in 1141 opens.
+- Closed from the HOME menu (hold HOME, X, Close): title empty, no crash.log or abort.log, config.ini unchanged.
+  Logs and shots: out/console_runs/fs1 (in the main checkout).
