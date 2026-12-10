@@ -73,6 +73,9 @@ ZL / ZR to switch pages. On the main menu (SSX HOME) B does nothing:
 close the game from the HOME menu.
 * The port's own addition, as in the console versions of SSX: hold Y for a
 nose press, B for a tail press; board_presses = false turns them off.
+The controller rumbles where the console versions of SSX did: landings,
+falls, rough snow, avalanches. rumble = off, light, normal (the game's
+own strength) or strong in config.ini.
 The game's hints and its Help pages show the Switch's buttons (A, B, X,
 Y, L, R, ZL, ZR, +, -; the letters follow swap_a_b). Only the pictures
 of a PlayStation pad, in the pause menu's Settings > Controls and on the
@@ -106,6 +109,7 @@ Settings worth knowing:
 - detail_distance (100 = as the game shipped): 150 or 200 keep trees and
   objects detailed farther away, at some cost.
 - movies = false skips the movies.
+- rumble (normal): off, light, normal or strong.
 - boost_cpu_when_loading (on): runs the CPU faster during loads, so a
   Restart freezes for a shorter moment. Set it to false if you prefer.
 - shader_cache (on): keeps the compiled shaders on the SD card.
