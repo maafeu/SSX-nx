@@ -802,3 +802,47 @@ refused the open (SSX-notes.md, Game-specific fixes).
   palettes, heap 827 MB, `[apk] ... (+0 MB uncached)`, 200 MB of assets read in 1141 opens.
 - Closed from the HOME menu (hold HOME, X, Close): title empty, no crash.log or abort.log, config.ini unchanged.
   Logs and shots: out/console_runs/fs1 (in the main checkout).
+
+## dd1: Mount Robson, the Rockies' Deadly Descent (2026-12-10, evening)
+
+The 0.2.0 release notes left "the Deadly Descents and Mount Robson's drops" untested. On the owner's word, in a
+slot agreed with the Max Payne and Max Payne 3 sessions, with the release build 202612102342 (main 6f0e97b). The
+card had fs1's 202612101341; the release's NRO was put on the card and read back identical, and the first start
+installed it and restarted. Docked (CPU 1020, GPU 768, memory 1600; the 1080 scene). The card's own config, with only
+`live_log = true` for the run, then put back byte for byte.
+
+What the save (reset on 2026-12-10) opens: 8,500 credits, World Tour Deadly Descents 0/4. In World Tour's Rockies,
+Mount Robson's "Intrepid: Survive It!" (the Deadly Descent, reward 20,000) and Extinguisher Tower's "Wrecking Crew:
+Race It!" are both locked and need armor. The other three Deadly Descents are in regions this save hasn't opened.
+- First, on the owner's "play World Tour on": JT2 Race It with scripted presses (`ride.py`: boost held, the left
+  stick wiggled, A for jumps) came 3rd = SUCCESS (+3,000, +1,700 bonus: 13,200 credits). The next event,
+  Curnoe's Moustache Trick It, is "Outscore Griff's ghost to win". Griff ended near 716,000; scripted jumps,
+  spins and grabs scored 16,000. Then the rider stopped off the course at 0 km/h, 973 m from the end, and rewind
+  did not move her, so the run was quit from the pause menu. World Tour stops there for scripted play.
+- Then, on the owner's "buy Survive It + Race It": Explore > Rockies > Mount Robson has three drops, Intrepid
+  Race It (5,000), Trick It (10,000) and Survive It (5,000), all needing armor. Bought Survive It, Regenerative
+  Armor Lv 2 (2,600, the cheapest of four at 2,600-4,400; each gives 44% survival there), then Race It. The
+  Survive It runs paid 5,500 in all, so the save ends with 6,100 credits, Zoe at level 3. Extinguisher
+  Tower (10,000 a drop) stays locked.
+
+| Run | Drop | Windows (full speed) | Mean fps | Lowest | Under 59 | Step | Render | GPU busy | NaN palettes |
+|---|---|---|---|---|---|---|---|---|---|
+| dd1a | Whitehorn, JT2: Race It (World Tour, Griff, Elise, Mac) | 27 (25) | 59.99 | 59.6 | 0 | 7.4 ms | 16.1 ms | 39.3% | 0 of 201,101 |
+| dd1a | Whitehorn, Curnoe's Moustache: Trick It (World Tour, Griff's ghost) | 49 (47) | 59.99 | 59.8 | 0 | 5.8 ms | 15.0 ms | 40.2% | 0 of 523,735 |
+| dd1b | Mount Robson, Intrepid: Survive It (Explore; two runs, 585.9 and 789.9 m) | 16 (13) | 59.92 | 58.9 | 1 | 7.0 ms | 10.9 ms | 37.1% | 0 of 98,098 |
+| dd1b | Mount Robson, Intrepid: Race It (Explore, Griff, Zoe, Mac; four runs, ~5.5 min) | 56 (51) | 60.01 | 59.9 | 0 | 7.6 ms | 13.6 ms | 38.0% | 0 of 514,807 |
+
+- Mount Robson draws as it should: the tree gauntlet, the HEALTH and ARMOR bars, the distance marks on the snow,
+  the "You are ... behind Griff" messages. Terrain: 12,000-21,000 chunk LOD picks kept every 10 s, 7,700-27,000
+  object LOD picks; heap 848-868 MB; SoC 53-56 C.
+- The one window at 58.9 is the first Survive It run's start (render 7.0 ms a frame: the fade in). Long frames:
+  only at drop loads (AssetStream, 150-207 ms) and at each run's start, restarts included (FGGameRender with
+  FGGameSim, 163-224 ms). On Survive It's and Race It's results screens A is Restart, so the scripted rides ran
+  on into new runs.
+- Mount Robson's programs were all in the shader cache already (0 compiled, 0 failed links). No GL errors; the only
+  missing assets are the usual Lua and animation files "not in the APK" (23 and 27 lines; fs1 had 22). NaN
+  arguments to acos keep counting (650,000 by the end of dd1a) as in fs1 (130,595): not new.
+- Both starts closed from the HOME menu (hold HOME, X, Close): title empty, no crash.log or abort.log.
+- Left: build 202612102342 on the card (the release's NRO), config.ini as it was, the console docked on the HOME
+  menu with nothing running, handed to the Max Payne 3 session. Logs, shots, `ride.py` and `fpssum.py`:
+  out/console_runs/dd1 (in the main checkout).

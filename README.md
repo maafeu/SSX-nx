@@ -25,7 +25,9 @@ Tested on a Switch running Atmosphere, through 2026-11-18. The full log is
 - HOME and back (from menus, during a load, mid-race), sleep in handheld and in the dock, and undocking while asleep.
 
 Not yet tested or known limits:
-- The Deadly Descents and Mount Robson's drops, which this save hasn't unlocked yet.
+- Three of the four Deadly Descents (outside the Rockies) and Extinguisher Tower's Wrecking Crew drops, which this
+  save hasn't unlocked yet. Mount Robson, the Rockies' Deadly Descent, ran at 60 fps on 2026-12-10 (Survive It and
+  Race It).
 - The game's online features (EA's servers) do nothing.
 - Docking during play keeps the start-up resolution; following it live is an experimental setting, off by default.
 - Four whole-console crashes during development, all on 2026-11-16/17 builds before the memory fixes. One had a
